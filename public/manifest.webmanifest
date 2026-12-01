@@ -1,0 +1,23 @@
+{
+  "name": "ApexFit — Performance Training & Analytics",
+  "short_name": "ApexFit",
+  "description": "Local-first personal workout tracker, progressive overload coach, biomechanical anatomy visualizer, and AI-ready PDF reporting.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#09090b",
+  "icons": [
+    {
+      "src": "/apexfit-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/apexfit-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
