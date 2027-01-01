@@ -21,11 +21,15 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
-# Android / Capacitor signing & local SDK files
+# Android / Capacitor signing & generated build artifacts
 *.jks
 *.keystore
 keystore.properties
 android/local.properties
+android/app/build/
+android/.gradle/
+android/build/
+android/app/src/main/assets/public/
 
 # Local IDE / editor files
 .vscode/
