@@ -1,42 +1,29 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: [
-    "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx}",
-  ],
-  darkMode: 'class',
+  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
-      colors: {
-        surface: {
-          DEFAULT: '#09090b',
-          subtle: '#0f0f12',
-          card: '#121215',
-          elevated: '#18181c',
-          hover: '#1f1f24',
-          active: '#27272e',
-        },
-        border: {
-          subtle: 'rgba(255, 255, 255, 0.06)',
-          DEFAULT: 'rgba(255, 255, 255, 0.1)',
-          strong: 'rgba(255, 255, 255, 0.16)',
-        },
-      },
       fontFamily: {
-        sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
-        mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+        sans: ['"Urbanist"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
       },
-      letterSpacing: {
-        tighter: '-0.04em',
-        tight: '-0.02em',
-        normal: '0',
-        wide: '0.04em',
-        widest: '0.1em',
+      colors: {
+        kinetic: {
+          viewport: 'var(--bg-viewport)',
+          canvas: 'var(--bg-canvas)',
+          ivory: 'var(--k-ivory-100)',
+          silver: 'var(--k-silver-300)',
+          muted: 'var(--k-silver-400)',
+          subtle: 'var(--k-silver-600)',
+          emerald: 'var(--signal-active)',
+          amber: 'var(--signal-warning)',
+          rose: 'var(--signal-missed)',
+        },
       },
-      transitionTimingFunction: {
-        'spring-subtle': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      borderRadius: {
+        tile: 'var(--tile-radius)',
+        'tile-lg': 'var(--tile-radius-lg)',
       },
     },
   },
   plugins: [],
-}
+};

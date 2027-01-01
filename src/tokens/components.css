@@ -1,0 +1,68 @@
+/* ==========================================================================
+   KINETIC DESIGN SYSTEM — LAYER 3: COMPONENT TOKENS
+   Per-component surface, navigation, tile, and action tokens.
+   ========================================================================== */
+
+:root {
+  /* Architectural Navigation Compartments */
+  --nav-bg-left: radial-gradient(
+    96% 135% at 88% 85%,
+    var(--k-graphite-700) 0%,
+    var(--k-graphite-800) 52%,
+    var(--k-graphite-900) 100%
+  );
+  --nav-bg-center: radial-gradient(
+    88% 135% at 50% 96%,
+    var(--k-graphite-650) 0%,
+    #161616 54%,
+    var(--k-graphite-800) 100%
+  );
+  --nav-bg-right: radial-gradient(
+    95% 130% at 15% 85%,
+    #131313 0%,
+    var(--k-graphite-850) 54%,
+    var(--k-graphite-950) 100%
+  );
+  --nav-seam-divider: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.03) 0%,
+    rgba(255, 255, 255, 0.12) 70%,
+    rgba(255, 255, 255, 0.18) 100%
+  );
+  --nav-bottom-ridge: linear-gradient(
+    90deg,
+    rgba(248, 246, 240, 0.04) 0%,
+    rgba(248, 246, 240, 0.2) 28%,
+    rgba(248, 246, 240, 0.34) 53%,
+    rgba(248, 246, 240, 0.14) 82%,
+    rgba(248, 246, 240, 0.05) 100%
+  );
+
+  /* KineticTile Material Defaults */
+  --tile-radius: var(--k-radius-md);
+  --tile-radius-lg: var(--k-radius-lg);
+  --tile-padding-sm: var(--k-space-4);
+  --tile-padding-md: var(--k-space-6);
+  --tile-padding-lg: var(--k-space-8);
+  --tile-grain-opacity: 0.12;
+  --tile-brushed-opacity: 0.68;
+
+  /* CTA Controls */
+  --cta-solid-bg: var(--k-ivory-200);
+  --cta-solid-bg-hover: var(--k-ivory-50);
+  --cta-solid-fg: var(--text-inverse);
+  --cta-solid-shadow: 0 2px 18px rgba(246, 244, 238, 0.1);
+  --cta-ghost-bg: rgba(10, 10, 9, 0.55);
+  --cta-ghost-border: rgba(236, 234, 228, 0.6);
+  --cta-ghost-fg: var(--k-ivory-100);
+
+  /* Bottom Telemetry / Feature Strip */
+  --strip-top-ridge: linear-gradient(
+    90deg,
+    rgba(248, 246, 240, 0.04) 0%,
+    rgba(248, 246, 240, 0.16) 35%,
+    rgba(248, 246, 240, 0.1) 68%,
+    rgba(248, 246, 240, 0.03) 100%
+  );
+  --strip-divider: rgba(248, 246, 240, 0.11);
+}

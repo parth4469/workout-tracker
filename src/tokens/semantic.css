@@ -1,0 +1,117 @@
+/* ==========================================================================
+   KINETIC DESIGN SYSTEM — LAYER 2: SEMANTIC TOKENS
+   Purpose-driven aliases mapping raw primitives to surface & UI roles.
+   ========================================================================== */
+
+:root {
+  /* Viewport & Ambient Backgrounds */
+  --bg-viewport: var(--k-obsidian-900);
+  --bg-canvas: var(--k-obsidian-850);
+  --bg-ambient-ground: radial-gradient(
+    64% 72% at 24% 48%,
+    var(--k-graphite-700) 0%,
+    var(--k-graphite-800) 44%,
+    var(--k-graphite-950) 78%,
+    #060606 100%
+  );
+
+  /* Architectural Surface Material Gradients */
+  --surface-obsidian: radial-gradient(
+    80% 80% at 15% 15%,
+    var(--k-graphite-750) 0%,
+    var(--k-graphite-850) 56%,
+    var(--k-graphite-950) 100%
+  );
+  --surface-graphite: radial-gradient(
+    78% 78% at 0% 0%,
+    var(--k-graphite-600) 0%,
+    var(--k-graphite-700) 32%,
+    #111111 72%,
+    #0c0c0c 100%
+  );
+  --surface-elevated: radial-gradient(
+    64% 48% at 0% 0%,
+    var(--k-titanium-400) 0%,
+    var(--k-graphite-500) 18%,
+    #212121 36%,
+    var(--k-graphite-750) 64%,
+    var(--k-graphite-800) 88%,
+    var(--k-graphite-850) 100%
+  );
+  --surface-slab: linear-gradient(
+    160deg,
+    #222222 0%,
+    var(--k-graphite-750) 48%,
+    var(--k-graphite-900) 100%
+  );
+  --surface-inset: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.025) 0%,
+    rgba(255, 255, 255, 0.01) 100%
+  );
+
+  /* Specular Rim Edge Gradients */
+  --rim-default: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.56) 0%,
+    rgba(255, 255, 255, 0.16) 22%,
+    rgba(255, 255, 255, 0.04) 56%,
+    rgba(255, 255, 255, 0.012) 100%
+  );
+  --rim-subtle: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(255, 255, 255, 0.09) 24%,
+    rgba(255, 255, 255, 0.025) 62%,
+    transparent 100%
+  );
+  --rim-bright: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.82) 0%,
+    rgba(255, 255, 255, 0.28) 18%,
+    rgba(255, 255, 255, 0.08) 46%,
+    rgba(255, 255, 255, 0.02) 100%
+  );
+
+  /* Shadows & Ambient Depth */
+  --shadow-tile-back:
+    -28px 28px 72px rgba(0, 0, 0, 0.96),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  --shadow-tile-front:
+    -32px 28px 78px rgba(0, 0, 0, 0.98),
+    -10px 8px 26px rgba(0, 0, 0, 0.9),
+    inset 0 1px 0 rgba(255, 255, 255, 0.34);
+  --shadow-tile-float:
+    -26px -12px 58px rgba(0, 0, 0, 0.94),
+    -6px -4px 16px rgba(0, 0, 0, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  --shadow-tile-workspace:
+    0 24px 56px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+
+  /* Ink & Hierarchy */
+  --text-primary: var(--k-ivory-100);
+  --text-secondary: var(--k-silver-300);
+  --text-muted: var(--k-silver-400);
+  --text-subtle: var(--k-silver-600);
+  --text-inverse: var(--k-graphite-900);
+
+  /* Borders & Hairlines */
+  --border-hairline: rgba(248, 246, 240, 0.09);
+  --border-hairline-strong: rgba(248, 246, 240, 0.22);
+  --focus-ring-color: rgba(242, 241, 237, 0.72);
+
+  /* Telemetry Accents (restrained) */
+  --signal-active: var(--k-emerald-500);
+  --signal-warning: var(--k-amber-400);
+  --signal-missed: var(--k-rose-400);
+
+  /* Stage Layout Geometry */
+  --stage-max-w: 1440px;
+  --stage-gutter-mobile: var(--k-space-5);
+  --stage-gutter-tablet: var(--k-space-8);
+  --stage-gutter-desktop: 7.48%;
+  --nav-mobile-h: 64px;
+  --nav-desktop-h: 74px;
+  --bottom-nav-h: 68px;
+}
