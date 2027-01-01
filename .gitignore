@@ -1,24 +1,53 @@
+# Dependencies & build output
+node_modules/
+dist/
+dist-ssr/
+coverage/
+.vite/
+.cache/
+.turbo/
+*.tsbuildinfo
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+!.env.example
+
 # Logs
-logs
 *.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
-lerna-debug.log*
 
-node_modules
-dist
-dist-ssr
-*.local
+# Android / Capacitor signing & local SDK files
+*.jks
+*.keystore
+keystore.properties
+android/local.properties
 
-# Editor directories and files
-.vscode/*
-!.vscode/extensions.json
-.idea
+# Local IDE / editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Local agent & design tooling directories
+.agent/
+.agents/
+.impeccable/
+
+# Unreferenced root design assets, archives & scratch output
+design-archive/
+tree.txt
+ChatGPT Image Dec 15, 2026, 03_25_24 PM.webp
+Silver Wave background.png
+
+# OS artifacts
 .DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini

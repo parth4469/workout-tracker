@@ -1,4 +1,4 @@
-import { WorkoutTemplate, WeeklySchedule } from '../types/workout';
+import { WeeklySchedule, WorkoutTemplate } from '../domain/models/workout';
 
 export const DEFAULT_TEMPLATES: WorkoutTemplate[] = [
   {
@@ -91,7 +91,7 @@ export const DEFAULT_TEMPLATES: WorkoutTemplate[] = [
     name: 'UPPER BODY',
     description: 'Push & Pull hypertrophy focusing on chest, shoulders, biceps, and lats.',
     category: 'upper',
-    estimatedDurationMinutes: 40,
+    estimatedDurationMinutes: 45,
     isDefault: true,
     exercises: [
       {
@@ -220,7 +220,7 @@ export const DEFAULT_TEMPLATES: WorkoutTemplate[] = [
 export const DEFAULT_WEEKLY_SCHEDULE: WeeklySchedule = {
   enabled: true,
   repeatWeekly: true,
-  updatedAt: new Date().toISOString(),
+  updatedAt: '2026-01-01T00:00:00.000Z',
   days: {
     Monday: {
       dayOfWeek: 'Monday',
