@@ -3,6 +3,7 @@ import { CheckCircle2, Eye, EyeOff, Loader2, Mail } from 'lucide-react';
 import { KineticTile } from '../../components/kinetic';
 import { ArrowUpRightThin } from '../../components/FeatureIcons';
 import { KineticLink, useKineticRouter } from '../../router/KineticRouter';
+import { publicAsset } from '../../utils/publicAsset';
 import { useKineticStore } from '../../store';
 import { GoogleAuthentication, GoogleMarkIcon } from '../auth/GoogleAuthentication';
 import { OnboardingFlow } from '../onboarding/OnboardingFlow';
@@ -201,7 +202,7 @@ export const MobileAuthEntry: React.FC = () => {
         className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
       >
         <img
-          src="/calendar-reference/kinetic-wave-background-mobile.jpg"
+          src={publicAsset('/calendar-reference/kinetic-wave-background-mobile.jpg')}
           alt=""
           draggable={false}
           decoding="async"

@@ -1,3 +1,6 @@
+import { Capacitor } from '@capacitor/core';
+import { App } from '@capacitor/app';
+import { Browser } from '@capacitor/browser';
 import type { AuthChangeEvent, User } from '@supabase/supabase-js';
 import { getSupabaseClient, isSupabaseConfigured } from '../supabaseClient';
 import type {
@@ -8,6 +11,92 @@ import type {
   AuthStateListener,
   AuthUser,
 } from './authTypes';
+
+export const NATIVE_AUTH_CALLBACK_URL = 'com.kinetic.app://auth-callback';
+
+function isNativePlatform(): boolean {
+  try {
+    return typeof window !== 'undefined' && Capacitor.isNativePlatform();
+  } catch {
+    return false;
+  }
+}
+
+function getBasePath(): string {
+  try {
+    const raw = import.meta.env.BASE_URL;
+    if (typeof raw === 'string' && raw.trim()) {
+      const normalized = raw.trim();
+      return normalized.endsWith('/') ? normalized : `${normalized}/`;
+    }
+  } catch {
+    // Node test runtime
+  }
+  return '/';
+}
+
+function getAppRedirectUrl(routePath: string): string | undefined {
+  if (isNativePlatform()) {
+    return NATIVE_AUTH_CALLBACK_URL;
+  }
+  try {
+    if (typeof window !== 'undefined' && window.location?.origin) {
+      const base = getBasePath();
+      const suffix = routePath.replace(/^\/+/, '');
+      return `${window.location.origin}${base}${suffix}`;
+    }
+  } catch {
+    // Non-browser environment
+  }
+  return undefined;
+}
+
+let nativeListenerAttached = false;
+
+/**
+ * Registers a single Capacitor `appUrlOpen` listener for native Android/iOS
+ * Google OAuth & password-reset deep links (`com.kinetic.app://auth-callback`).
+ * No-op on web browsers and Node tests.
+ */
+export function initNativeAuthDeepLinkListener(): void {
+  if (nativeListenerAttached || !isNativePlatform()) return;
+  nativeListenerAttached = true;
+
+  void App.addListener('appUrlOpen', async ({ url }) => {
+    if (!url || !url.startsWith(NATIVE_AUTH_CALLBACK_URL)) return;
+
+    try {
+      await Browser.close();
+    } catch {
+      // Browser may already be closed
+    }
+
+    const client = getSupabaseClient();
+    if (!client) return;
+
+    try {
+      const parsed = new URL(url);
+      const code = parsed.searchParams.get('code');
+      if (code) {
+        await client.auth.exchangeCodeForSession(code);
+        return;
+      }
+
+      const hash = parsed.hash.startsWith('#') ? parsed.hash.slice(1) : parsed.hash;
+      const hashParams = new URLSearchParams(hash);
+      const accessToken = hashParams.get('access_token');
+      const refreshToken = hashParams.get('refresh_token');
+      if (accessToken && refreshToken) {
+        await client.auth.setSession({
+          access_token: accessToken,
+          refresh_token: refreshToken,
+        });
+      }
+    } catch {
+      // Malformed callback URL ignored safely
+    }
+  });
+}
 
 function mapProvider(user: User): AuthProviderKind {
   const raw = user.app_metadata?.provider;
@@ -79,17 +168,6 @@ function normalizeAuthError(message: string): string {
   return message;
 }
 
-function getDefaultOrigin(): string | undefined {
-  try {
-    if (typeof window !== 'undefined' && window.location?.origin) {
-      return window.location.origin;
-    }
-  } catch {
-    // Non-browser environment
-  }
-  return undefined;
-}
-
 export class SupabaseAuthProvider implements AuthService {
   isConfigured(): boolean {
     return isSupabaseConfigured();
@@ -130,9 +208,8 @@ export class SupabaseAuthProvider implements AuthService {
     }
     const cleanEmail = params.email.trim().toLowerCase();
     const cleanName = params.displayName.trim() || 'Athlete';
-    const origin = getDefaultOrigin();
     const emailRedirectTo =
-      params.emailRedirectTo ?? (origin ? `${origin}/app/dashboard` : undefined);
+      params.emailRedirectTo ?? getAppRedirectUrl('/app/dashboard');
 
     try {
       const { data, error } = await client.auth.signUp({
@@ -188,10 +265,28 @@ export class SupabaseAuthProvider implements AuthService {
     if (!client) {
       return { ok: false, error: 'Cloud authentication is not configured.' };
     }
-    const origin = getDefaultOrigin();
-    const target = redirectTo ?? (origin ? `${origin}/app/dashboard` : undefined);
+
+    const native = isNativePlatform();
+    const target = redirectTo ?? getAppRedirectUrl('/app/dashboard');
 
     try {
+      if (native) {
+        const { data, error } = await client.auth.signInWithOAuth({
+          provider: 'google',
+          options: {
+            redirectTo: NATIVE_AUTH_CALLBACK_URL,
+            skipBrowserRedirect: true,
+          },
+        });
+        if (error) {
+          return { ok: false, error: normalizeAuthError(error.message) };
+        }
+        if (data?.url) {
+          await Browser.open({ url: data.url });
+        }
+        return { ok: true, user: null, redirecting: true };
+      }
+
       const { error } = await client.auth.signInWithOAuth({
         provider: 'google',
         options: target ? { redirectTo: target } : undefined,
@@ -214,8 +309,7 @@ export class SupabaseAuthProvider implements AuthService {
     if (!client) {
       return { ok: false, error: 'Cloud authentication is not configured.' };
     }
-    const origin = getDefaultOrigin();
-    const target = redirectTo ?? (origin ? `${origin}/` : undefined);
+    const target = redirectTo ?? getAppRedirectUrl('/');
 
     try {
       const { error } = await client.auth.resetPasswordForEmail(

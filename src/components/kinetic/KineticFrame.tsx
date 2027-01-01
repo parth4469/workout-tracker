@@ -1,6 +1,7 @@
 import React, { useId } from 'react';
 import { motion } from 'framer-motion';
 import { cn } from '../../utils/cn';
+import { publicAsset } from '../../utils/publicAsset';
 import { EASE_ARCH } from '../../tokens/motion';
 
 export interface KineticFrameProps {
@@ -44,7 +45,7 @@ export const KineticFrame: React.FC<KineticFrameProps> = ({
           <>
             {/* Desktop widescreen wave backdrop (>= 768px) */}
             <img
-              src="/calendar-reference/kinetic-wave-background.png"
+              src={publicAsset('/calendar-reference/kinetic-wave-background.png')}
               alt=""
               draggable={false}
               decoding="async"
@@ -52,7 +53,7 @@ export const KineticFrame: React.FC<KineticFrameProps> = ({
             />
             {/* Mobile 9:16 contour wave backdrop (< 768px) */}
             <img
-              src="/calendar-reference/kinetic-wave-background-mobile.jpg"
+              src={publicAsset('/calendar-reference/kinetic-wave-background-mobile.jpg')}
               alt=""
               draggable={false}
               decoding="async"

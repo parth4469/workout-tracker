@@ -11,8 +11,37 @@ const RouterContext = createContext<RouterContextValue | null>(null);
 
 const KNOWN_PATHS = new Set<string>(Object.keys(KINETIC_ROUTES));
 
+function getBasePrefix(): string {
+  try {
+    const raw = import.meta.env.BASE_URL;
+    if (typeof raw === 'string' && raw.trim() && raw.trim() !== '/') {
+      return `/${raw.trim().replace(/^\/+|\/+$/g, '')}`;
+    }
+  } catch {
+    // Node test runtime
+  }
+  return '';
+}
+
+function stripBase(rawPath: string): string {
+  const base = getBasePrefix();
+  if (!base) return rawPath || '/';
+  if (rawPath === base || rawPath === `${base}/`) return '/';
+  if (rawPath.startsWith(`${base}/`)) {
+    return rawPath.slice(base.length) || '/';
+  }
+  return rawPath || '/';
+}
+
+function withBase(routePath: KineticRoutePath): string {
+  const base = getBasePrefix();
+  if (!base) return routePath;
+  return routePath === '/' ? `${base}/` : `${base}${routePath}`;
+}
+
 function normalizePath(rawPath: string): KineticRoutePath {
-  const cleaned = rawPath.replace(/\/+$/, '') || '/';
+  const stripped = stripBase(rawPath);
+  const cleaned = stripped.replace(/\/+$/, '') || '/';
   if (KNOWN_PATHS.has(cleaned)) {
     return cleaned as KineticRoutePath;
   }
@@ -41,10 +70,11 @@ export const RouterProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       if (target === pathname) return;
 
       if (typeof window !== 'undefined') {
+        const browserUrl = withBase(target);
         if (options?.replace) {
-          window.history.replaceState({}, '', target);
+          window.history.replaceState({}, '', browserUrl);
         } else {
-          window.history.pushState({}, '', target);
+          window.history.pushState({}, '', browserUrl);
         }
         window.scrollTo({ top: 0, behavior: 'auto' });
       }
@@ -109,7 +139,7 @@ export const KineticLink: React.FC<KineticLinkProps> = ({
   };
 
   return (
-    <a href={to} onClick={handleClick} {...rest}>
+    <a href={withBase(to)} onClick={handleClick} {...rest}>
       {children}
     </a>
   );

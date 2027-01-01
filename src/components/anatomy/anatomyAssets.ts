@@ -4,6 +4,7 @@ import {
   MuscleActivationLevel,
 } from '../../domain/models/workout';
 import { ANATOMICAL_MUSCLES } from '../../domain/engines/anatomyEngine';
+import { publicAsset } from '../../utils/publicAsset';
 
 export type AnatomyAssetVariant =
   | 'body-front'
@@ -36,7 +37,7 @@ export interface AnatomyAssetConfig {
 export const ANATOMY_ASSETS: Record<AnatomyAssetVariant, AnatomyAssetConfig> = {
   'body-front': {
     variant: 'body-front',
-    src: '/anatomy/body-front.png',
+    src: publicAsset('/anatomy/body-front.png'),
     label: 'Full Body · Front',
     view: 'front',
     width: 1024,
@@ -94,7 +95,7 @@ export const ANATOMY_ASSETS: Record<AnatomyAssetVariant, AnatomyAssetConfig> = {
 
   'body-back': {
     variant: 'body-back',
-    src: '/anatomy/body-back.png',
+    src: publicAsset('/anatomy/body-back.png'),
     label: 'Full Body · Back',
     view: 'back',
     width: 1024,
@@ -147,7 +148,7 @@ export const ANATOMY_ASSETS: Record<AnatomyAssetVariant, AnatomyAssetConfig> = {
 
   'torso-front': {
     variant: 'torso-front',
-    src: '/anatomy/torso-front.png',
+    src: publicAsset('/anatomy/torso-front.png'),
     label: 'Torso Detail · Front',
     view: 'front',
     width: 1219,
@@ -188,7 +189,7 @@ export const ANATOMY_ASSETS: Record<AnatomyAssetVariant, AnatomyAssetConfig> = {
 
   'torso-back': {
     variant: 'torso-back',
-    src: '/anatomy/torso-back.png',
+    src: publicAsset('/anatomy/torso-back.png'),
     label: 'Torso Detail · Back',
     view: 'back',
     width: 1199,
@@ -218,7 +219,7 @@ export const ANATOMY_ASSETS: Record<AnatomyAssetVariant, AnatomyAssetConfig> = {
 
   'lower-front': {
     variant: 'lower-front',
-    src: '/anatomy/lower-front.png',
+    src: publicAsset('/anatomy/lower-front.png'),
     label: 'Lower Body · Front',
     view: 'front',
     width: 1024,
@@ -238,7 +239,7 @@ export const ANATOMY_ASSETS: Record<AnatomyAssetVariant, AnatomyAssetConfig> = {
 
   'lower-back-legs': {
     variant: 'lower-back-legs',
-    src: '/anatomy/lower-back-legs.png',
+    src: publicAsset('/anatomy/lower-back-legs.png'),
     label: 'Posterior Legs · Back',
     view: 'back',
     width: 1024,
