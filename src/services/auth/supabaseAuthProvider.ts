@@ -52,48 +52,61 @@ function getAppRedirectUrl(routePath: string): string | undefined {
 }
 
 let nativeListenerAttached = false;
+const handledAuthCodes = new Set<string>();
+
+async function handleNativeAuthCallbackUrl(url: string | undefined): Promise<void> {
+  if (!url || !url.startsWith(NATIVE_AUTH_CALLBACK_URL)) return;
+
+  try {
+    await Browser.close();
+  } catch {
+    // Browser may already be closed
+  }
+
+  const client = getSupabaseClient();
+  if (!client) return;
+
+  try {
+    const parsed = new URL(url);
+    const code = parsed.searchParams.get('code');
+    if (code) {
+      if (handledAuthCodes.has(code)) return;
+      handledAuthCodes.add(code);
+      await client.auth.exchangeCodeForSession(code);
+      return;
+    }
+
+    const hash = parsed.hash.startsWith('#') ? parsed.hash.slice(1) : parsed.hash;
+    const hashParams = new URLSearchParams(hash);
+    const accessToken = hashParams.get('access_token');
+    const refreshToken = hashParams.get('refresh_token');
+    if (accessToken && refreshToken) {
+      await client.auth.setSession({
+        access_token: accessToken,
+        refresh_token: refreshToken,
+      });
+    }
+  } catch {
+    // Malformed callback URL ignored safely
+  }
+}
 
 /**
- * Registers a single Capacitor `appUrlOpen` listener for native Android/iOS
- * Google OAuth & password-reset deep links (`com.kinetic.app://auth-callback`).
+ * Registers Capacitor `appUrlOpen` and cold-start `getLaunchUrl()` handlers for native
+ * Android/iOS Google OAuth & password-reset deep links (`com.kinetic.app://auth-callback`).
  * No-op on web browsers and Node tests.
  */
 export function initNativeAuthDeepLinkListener(): void {
   if (nativeListenerAttached || !isNativePlatform()) return;
   nativeListenerAttached = true;
 
-  void App.addListener('appUrlOpen', async ({ url }) => {
-    if (!url || !url.startsWith(NATIVE_AUTH_CALLBACK_URL)) return;
+  void App.addListener('appUrlOpen', ({ url }) => {
+    void handleNativeAuthCallbackUrl(url);
+  });
 
-    try {
-      await Browser.close();
-    } catch {
-      // Browser may already be closed
-    }
-
-    const client = getSupabaseClient();
-    if (!client) return;
-
-    try {
-      const parsed = new URL(url);
-      const code = parsed.searchParams.get('code');
-      if (code) {
-        await client.auth.exchangeCodeForSession(code);
-        return;
-      }
-
-      const hash = parsed.hash.startsWith('#') ? parsed.hash.slice(1) : parsed.hash;
-      const hashParams = new URLSearchParams(hash);
-      const accessToken = hashParams.get('access_token');
-      const refreshToken = hashParams.get('refresh_token');
-      if (accessToken && refreshToken) {
-        await client.auth.setSession({
-          access_token: accessToken,
-          refresh_token: refreshToken,
-        });
-      }
-    } catch {
-      // Malformed callback URL ignored safely
+  void App.getLaunchUrl().then((launch) => {
+    if (launch?.url) {
+      void handleNativeAuthCallbackUrl(launch.url);
     }
   });
 }
